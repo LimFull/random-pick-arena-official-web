@@ -43,9 +43,11 @@
         display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 20px; border-radius: 16px;
         background: #fff; border: 1.5px solid #d4d6de; color: #16171d; font-size: 17px; font-weight: 800; text-align: center; text-decoration: none;
       }
-      .buttons a:first-child { background: #5457e0; border-color: #5457e0; color: #fff; }
+      .buttons a.primary { background: #5457e0; border-color: #5457e0; color: #fff; }
       .buttons a:active { opacity: 0.75; }
       a:focus-visible { outline: 3px solid #ffc53d; outline-offset: 2px; }
+      .buttons p:empty { display: none; }
+      .buttons p { font-size: 15px; font-weight: 700; color: #d63b3b; text-align: center; }
       .hint { font-size: 14px; color: #474b57; text-align: center; }
       .home { display: block; padding: 10px; font-size: 14px; font-weight: 700; color: #474b57; text-align: center; }
     </style>
@@ -69,30 +71,35 @@
           app: "내기한판", title: "커피값·밥값·벌칙, 한 판으로 정해요", desc: "이름만 넣으면 게임이 결과를 정해 줘요.",
           sealTitle: "예약 뽑기가 도착했어요", sealDesc: "정해진 시각에 결과가 열려요. 앱에서 확인해 보세요.", sealCode: "예약 번호",
           open: "앱에서 열기", ios: "App Store에서 받기", android: "Google Play에서 받기", toss: "토스에서 설치 없이 보기",
+          missing: (store) => `앱이 없는 것 같아요. ${store}에서 먼저 받아 주세요.`,
           hint: "앱을 설치한 뒤 이 링크를 다시 누르면 바로 이어져요.", pc: "휴대폰에서 이 링크를 열면 바로 이어져요.", home: "내기한판 알아보기",
         },
         en: {
           app: "Loser Buys", title: "Who's buying? One round decides.", desc: "Add names and let a game settle it.",
           sealTitle: "You got a Scheduled Draw", sealDesc: "The result opens at the set time. Check it in the app.", sealCode: "Draw code",
           open: "Open in the app", ios: "Get it on the App Store", android: "Get it on Google Play",
+          missing: (store) => `The app doesn't seem to be installed. Get it from ${store.replace("App", "the App")} first.`,
           hint: "After installing, tap this link again to pick up where you left off.", pc: "Open this link on your phone to continue.", home: "About Loser Buys",
         },
         ja: {
           app: "おごりバトル", title: "コーヒー代も、罰ゲームも、一勝負で決めよう", desc: "名前を入れるだけで、ゲームが結果を決めます。",
           sealTitle: "時間指定抽選が届きました", sealDesc: "決まった時刻に結果が公開されます。アプリで確認しましょう。", sealCode: "確認番号",
           open: "アプリで開く", ios: "App Storeで入手", android: "Google Playで入手",
+          missing: (store) => `アプリが入っていないようです。先に${store}で入手してください。`,
           hint: "インストール後、このリンクをもう一度タップすると続きが開きます。", pc: "スマートフォンでこのリンクを開くと続きが開きます。", home: "おごりバトルについて",
         },
         "zh-CN": {
           app: "请客大作战", title: "咖啡、聚餐、惩罚，一局定输赢", desc: "输入名字，让游戏来决定结果。",
           sealTitle: "你收到了一个定时抽签", sealDesc: "结果会在设定的时间公布，请在应用中查看。", sealCode: "抽签编号",
           open: "在应用中打开", ios: "前往 App Store 下载", android: "前往 Google Play 下载",
+          missing: (store) => `似乎尚未安装应用，请先前往 ${store} 下载。`,
           hint: "安装后再次点击此链接，即可直接打开。", pc: "请在手机上打开此链接。", home: "了解请客大作战",
         },
         "zh-TW": {
           app: "請客大作戰", title: "咖啡、聚餐、懲罰，一局定輸贏", desc: "輸入名字，讓遊戲決定結果。",
           sealTitle: "你收到了一個定時抽籤", sealDesc: "結果會在設定的時間公布，請在 App 中查看。", sealCode: "抽籤編號",
           open: "在 App 中開啟", ios: "前往 App Store 下載", android: "前往 Google Play 下載",
+          missing: (store) => `似乎尚未安裝 App，請先前往 ${store} 下載。`,
           hint: "安裝後再次點選此連結，即可直接開啟。", pc: "請在手機上開啟此連結。", home: "了解請客大作戰",
         },
       };
@@ -148,7 +155,27 @@
         $("codeLabel").textContent = t.sealCode;
         $("codeValue").textContent = `${seal.slice(0, 4)}-${seal.slice(4)}`;
       }
-      for (const [label, href] of buttons) $("buttons").append(Object.assign(document.createElement("a"), { textContent: label, href }));
+      const links = buttons.map(([label, href]) => Object.assign(document.createElement("a"), { textContent: label, href }));
+      links[0].className = "primary";
+      $("buttons").append(...links);
+
+      // 앱이 없으면 "앱에서 열기" 를 눌러도 아무 일도 없다 (카카오톡은 실패를 알려 주지 않는다). 1.5초 뒤에도 이 화면이면 스토어로 안내한다.
+      // 스토어로 자동 이동하지는 않는다: 앱을 열지 묻는 창이 떠 있는 동안에도 이 화면이라, 앱이 있는 사람까지 보낼 수 있다
+      const openLink = links[buttons.indexOf(open)];
+      const storeLink = links[buttons.indexOf(store)];
+      const missing = Object.assign(document.createElement("p"), { role: "status" });
+      let timer;
+      openLink?.addEventListener("click", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          missing.textContent = t.missing(isAndroid ? "Google Play" : "App Store");
+          openLink.classList.remove("primary");
+          storeLink.classList.add("primary");
+        }, 1500);
+      });
+      // 앱으로 넘어가면 이 화면이 가려진다
+      document.addEventListener("visibilitychange", () => clearTimeout(timer));
+      openLink?.after(missing);
 
       // iPhone Safari 위쪽의 앱 배너: 앱이 있으면 '열기' 로 받은 값까지 넘어간다
       if (isIos) document.head.append(Object.assign(document.createElement("meta"), { name: "apple-itunes-app", content: `app-id=6757327457, app-argument=${location.href}` }));
