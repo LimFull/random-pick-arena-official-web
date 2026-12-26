@@ -140,7 +140,7 @@
       const store = isAndroid ? [t.android, PLAY_STORE] : [t.ios, APP_STORE];
       const buttons = isAndroid || (isIos && inApp) ? [open, store] : isIos ? [store, open] : [[t.ios, APP_STORE], [t.android, PLAY_STORE]];
       if (t.toss && (isAndroid || isIos) && (seal || game)) {
-        buttons.push([t.toss, tossUrl(seal ? `intoss://random-pick-arena/seal-check?sealCode=${seal}` : `intoss://random-pick-arena?game=${game}`)]);
+        buttons.push([t.toss, tossUrl(seal ? `intoss://random-pick-arena?sealCode=${seal}` : `intoss://random-pick-arena?game=${game}`)]);
       }
 
       const $ = (id) => document.getElementById(id);
