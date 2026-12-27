@@ -46,12 +46,12 @@
         "alt": "Result screen"
       },
       "seal": {
-        "title": "Seal the result, open it together",
-        "desc": "Seal the result ahead of time and send a notice to your group chat. At the opening time, the match becomes a result video. With the seal number, anyone can replay the same draw in the app.",
+        "title": "Schedule the draw, watch it together",
+        "desc": "Pick a time and send a notice to your group chat. At that time, the match becomes a result video. With the draw code, anyone can replay the same draw in the app.",
         "tag1": "Notice",
         "tag2": "Result video",
-        "tag3": "Check seal",
-        "alt": "Sealed draw screen"
+        "tag3": "Check code",
+        "alt": "Scheduled Draw screen"
       }
     },
     "useCases": {
@@ -74,7 +74,7 @@
       "item3": "Just enter a name and start instantly",
       "item4": "Roulette is always free",
       "item5": "Other games: watch an ad, or unlock once for good",
-      "item6": "Sealed draws keep the result hidden until you open it together"
+      "item6": "Scheduled Draws keep the result hidden until the time you set"
     },
     "cta": {
       "line1": "Play one round.",
@@ -370,7 +370,7 @@
       "item1Content": "Device identifier (advertising ID), device information (model, OS version), app version, service usage records, access logs",
       "item2Title": "Items Collected Upon Customer Inquiry",
       "item2Content": "Email address, inquiry contents",
-      "item3Title": "Items Entered When Using Sealed Draws or Multiplayer",
+      "item3Title": "Items Entered When Using Scheduled Draws or Multiplayer",
       "item3Content": "Participant names (nicknames) and game settings entered by the user. They are stored on our server to seal results fairly and let everyone view them together."
     },
     "article3": {
@@ -379,7 +379,7 @@
       "item1": "Service usage records: Until end of service use (upon app deletion)",
       "item2": "Customer inquiry records: 3 years after inquiry processing completion (Act on Consumer Protection in Electronic Commerce)",
       "item3": "Access logs: 3 months (Protection of Communications Secrets Act)",
-      "item4": "Sealed draw records: automatically deleted 30 days after creation / Multiplayer rooms: automatically deleted 24 hours after creation"
+      "item4": "Scheduled Draw records: automatically deleted 30 days after creation / Multiplayer rooms: automatically deleted 24 hours after creation"
     },
     "article4": {
       "title": "Article 4 (Procedures and Methods for Destroying Personal Information)",
@@ -397,7 +397,7 @@
     "article6": {
       "title": "Article 6 (Entrustment of Personal Information Processing)",
       "content1": "The Company entrusts the following processing of personal information to provide the service smoothly.",
-      "item1": "Amazon Web Services, Inc.: Server operation and storage of sealed draw and multiplayer data (Seoul region, Republic of Korea)",
+      "item1": "Amazon Web Services, Inc.: Server operation and storage of Scheduled Draw and multiplayer data (Seoul region, Republic of Korea)",
       "item2": "Google LLC (AdMob): Serving in-app ads and measuring ad performance (advertising ID and device information; may be processed outside Korea, including the United States)",
       "item3": "AB180 Inc. (Airbridge): Analysis of app installs and acquisition channels (advertising ID and device information)",
       "content2": "If the processors or the entrusted work change, we will notify you through this privacy policy."
